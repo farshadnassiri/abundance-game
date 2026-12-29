@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>شهر فراوانی</title>
+<meta name="claude:search" content="A Persian daily imagination game based on the Prosperity Game from Ask and It Is Given. Each day a larger imaginary deposit arrives and the player spends it by writing cheques; every cheque adds a building to an illustrated garden city. Includes a cheque ledger, mood scale and milestones. Turquoise and pomegranate look, built as a Telegram Mini App.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Vazirmatn;src:url(vazirmatn-ar.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Vazirmatn;src:url(vazirmatn-la.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
+@font-face{font-family:Lalezar;src:url(lalezar-ar.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--teal:#0b6a70;--deep:#074a50;--sky:#7fd0cb;--paper:#fff3ea;--line:#e6c3b2;--ink:#17383b;--soft:#4d676a;--red:#c21e43;--gold:#ffc94d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--teal);color:#fff;font:16px/1.65 Vazirmatn,Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font:400 30px/1.2 Lalezar,Vazirmatn,Tahoma,sans-serif;margin:0}
+h2{font-size:26px}h3{font-size:21px}p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px;border-radius:12px;padding:8px 16px;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.go{background:var(--red);color:#fff;font-weight:700;width:100%;min-height:52px;font-size:17px;box-shadow:0 4px 0 #8c1230}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #8c1230}
+.go:disabled{opacity:.5}
+.ghost{border:1.5px solid currentColor}
+main{max-width:640px;margin:auto;padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+section{padding:18px 16px;display:grid;gap:14px}
+[hidden]{display:none!important}
+#scene{overflow-x:auto;background:var(--sky);direction:ltr;scrollbar-width:none}
+#scene::-webkit-scrollbar{display:none}
+#scene svg{display:block;height:min(42vh,320px)}
+.pop{animation:pop .7s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes pop{from{transform:scale(0)}}
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.bal b{display:block;font:400 clamp(26px,7.6vw,38px)/1.1 Lalezar,Vazirmatn,sans-serif}
+.day{background:var(--gold);color:#3b2700;border-radius:10px;padding:4px 14px;font:400 20px/1.5 Lalezar,Vazirmatn,sans-serif;white-space:nowrap}
+.bar{height:10px;border-radius:9px;background:var(--deep);overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .5s}
+.paper{background:var(--paper);color:var(--ink);border-radius:14px;padding:16px;display:grid;gap:12px}
+#cheque{background:repeating-radial-gradient(circle at 12% 110%,transparent 0 9px,#f6ddd0 9px 10px),var(--paper);border:2px solid var(--line);outline:1px solid var(--line);outline-offset:-8px;border-radius:8px;padding:20px 18px;position:relative;box-shadow:0 8px 0 var(--deep)}
+#cheque .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#cheque .head span{font-size:14px;color:var(--soft)}
+label{display:grid;gap:2px;font-size:14px;color:var(--soft)}
+input:not([type=range]){border:0;border-bottom:2px solid var(--ink);background:#fffaf6;border-radius:6px 6px 0 0;padding:8px 10px;width:100%;color:var(--ink);font-size:17px;min-height:46px}
+#amt{font-weight:800;font-size:21px}
+#words{font-size:14px;min-height:23px;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fffaf6;color:var(--ink);padding:4px 12px;font-size:14px}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cats button{display:grid;justify-items:center;border:2px solid transparent;background:#fffaf6;padding:6px 4px;font-size:14px;line-height:1.5;color:var(--ink)}
+.cats button[aria-pressed=true]{border-color:var(--red);background:#ffe1dc}
+.cats svg{width:44px;height:44px}
+.stamp #cheque::after{content:"وصول شد";position:absolute;inset:0;margin:auto;width:max-content;height:max-content;font:400 44px/1.4 Lalezar,sans-serif;color:var(--red);border:5px solid var(--red);border-radius:12px;padding:0 20px;background:#fff3eacc;transform:rotate(-12deg);animation:st .3s both}
+@keyframes st{from{transform:rotate(-12deg) scale(2.4);opacity:0}}
+.err{color:#a3122f;font-weight:700;font-size:14px}
+ul{list-style:none;margin:0;padding:0}
+.checks li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.checks li:first-child{border:0}
+.checks svg{width:40px;height:40px}.checks small{display:block;color:var(--soft);font-size:14px;overflow-wrap:anywhere}.checks b{overflow-wrap:anywhere}
+.checks .n{text-align:end;font-weight:700;font-size:15px}.checks .n button{display:block;color:var(--red);padding:0 4px;font-size:14px;margin-inline-start:auto}
+nav{position:fixed;inset:auto 0 0;background:var(--deep);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:4px;z-index:5}
+nav button{flex:1;max-width:150px;color:#c9ebe8;font-weight:600;font-size:15px;padding:8px 4px}
+nav button[aria-current=page]{background:var(--paper);color:var(--ink)}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
+.mood{text-align:center;font:400 24px/1.35 Lalezar,Vazirmatn,sans-serif;min-height:66px;display:grid;place-items:center}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.big b{display:block;font:400 28px/1.2 Lalezar,Vazirmatn,sans-serif;overflow-wrap:anywhere}
+.catbar{display:grid;grid-template-columns:96px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:15px}
+.catbar i{display:block;height:14px;background:var(--teal);border-radius:4px;min-width:3px}
+.steps li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid #ffffff33}
+.steps b{font:400 20px/1.4 Lalezar,Vazirmatn,sans-serif}.steps .no{opacity:.72}.steps .ok b{color:var(--gold)}
+#toast{position:fixed;inset:12px 16px auto;margin:auto;max-width:460px;background:#fff;color:var(--ink);border-radius:12px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:9;box-shadow:0 6px 24px #0005}
+#toast button{color:var(--red);font-weight:700}
+.guide p,.guide li{max-width:62ch}.guide ol{list-style:persian;margin:0;padding-inline-start:22px;display:grid;gap:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div id="scene" tabindex="0" role="img" aria-label="شهری که با چک‌های تو ساخته می‌شود"></div>
+  <div id="view" aria-live="polite"><section><p>در حال باز کردن دفترچه…</p></section></div>
+</main>
+<nav id="nav" hidden></nav>
+<div id="toast" role="status" hidden></div>
+
+<script src="telegram-web-app.js"></script>
+<script>
+{
+/* ───── تنظیمات بازی ───── */
+const CUR={usd:{name:'دلار',step:1000},irr:{name:'ریال',step:1000000000}};
+const MAX_CHECKS=12, BEST_UNTIL=16; // سقف چک روزانه تا هر روز در یک خانهٔ حافظهٔ تلگرام جا شود
+const CATS=[['home','خانه'],['travel','سفر'],['style','پوشش و زیبایی'],['learn','یادگیری'],['gift','هدیه'],['give','بخشش'],['fun','تفریح'],['health','سلامتی'],['work','کسب‌وکار']];
+const MOODS=['شادی، عشق، آزادی و قدردانی','اشتیاق','شور و خوشحالی','انتظار مثبت و باور','خوش‌بینی','امیدواری','رضایت','بی‌حوصلگی','بدبینی','کلافگی و بی‌صبری','زیر فشار بودن','سرخوردگی','تردید','نگرانی','سرزنش','دلسردی','خشم','انتقام','نفرت','حسادت','ناامنی، گناه و بی‌ارزشی','ترس، اندوه و درماندگی'];
+const MILES=[[1,'سنگ بنا','اولین واریز رسید.'],[7,'کوچهٔ آشنا','خرج کردن کم‌کم راحت‌تر می‌شود.'],[21,'محلهٔ سرزنده','خواسته‌هایت جزئیات پیدا کرده‌اند.'],[30,'میدان شهر','یک ماه تمرین دریافت کردن.'],[50,'بازار بزرگ','واریز امروز پنجاه برابر روز اول است.'],[100,'شهر صد باغ','حالا باید بزرگ‌تر خیال کنی.'],[200,'شهر بی‌دیوار','جا برای دیگران هم هست.'],[365,'پایتخت فراوانی','یک سال کامل بازی کردی.']];
+const IDEAS=[[1,[['home','گل‌فروشی سر کوچه','گل تازه برای هر هفتهٔ این ماه'],['style','کفش‌دوز محله','کفشی که دقیقاً اندازهٔ پایم است'],['learn','کتاب‌فروشی','همهٔ کتاب‌هایی که در فهرستم مانده'],['gift','رستوران محبوب مادر','یک شام بی‌عجله و بی‌نگاه به قیمت'],['health','ماساژور','یک عصر کامل آرامش'],['fun','گیشهٔ تئاتر','بهترین ردیف، با سه دوست'],['give','نانوایی محل','نان یک هفتهٔ چند خانواده'],['travel','بوم‌گردی کویر','دو شب زیر ستاره‌ها']]],
+[11,[['travel','آژانس سفر','ده روز در شهری که همیشه می‌خواستم ببینم'],['home','نجار','میز بزرگی برای جمع شدن همه'],['learn','مدرسهٔ موسیقی','یک سال کلاس و سازی خوش‌صدا'],['work','استودیوی طراحی','چهرهٔ تازه برای کارم'],['gift','بهترین دوستم','همان چیزی که یک بار گفت و یادم ماند'],['health','مربی شخصی','یک سال همراهی برای بدن سرحال'],['give','کتابخانهٔ روستا','قفسه‌های پر از کتاب کودک'],['fun','مدرسهٔ غواصی','دیدن دنیای زیر آب']]],
+[51,[['home','معمار','آشپزخانه‌ای رو به نور صبح'],['travel','قطار سراسری','یک ماه سفر با خانواده'],['work','صاحب یک مغازهٔ آفتاب‌گیر','پیش‌پرداخت جای خودم'],['give','صندوق بورسیه','شهریهٔ ده دانشجو'],['learn','دانشگاه رؤیایی','دوره‌ای فقط از سر کنجکاوی'],['gift','پدر و مادر','خانه‌ای بی‌پله با حیاط'],['fun','سالن کنسرت','یک شب موسیقی برای همهٔ دوستان'],['health','باغ آرامش','اتاق یوگا و حوض آب گرم']]],
+[151,[['home','بنّای باغ','خانه‌ای با درخت انار و پنجره‌های بلند'],['give','مدرسه‌سازان','مدرسه‌ای با حیاط بزرگ'],['work','تیم تازه‌ام','یک سال حقوق خوب برای آدم‌های خوب'],['travel','ناخدای کشتی','سفر دور دنیا، بی‌عجله'],['health','درمانگاه محله','درمان رایگان برای یک سال'],['fun','جشنوارهٔ شهر','سه شب جشن برای همه'],['learn','آزمایشگاه جوانان','ابزار برای کنجکاوها'],['gift','همهٔ فامیل','سفری که همه با هم باشیم']]]];
+
+/* ───── ابزارها ───── */
+const $=i=>document.getElementById(i), view=$('view');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nf=new Intl.NumberFormat('fa-IR'), fa=n=>nf.format(n);
+const money=n=>fa(n)+' '+CUR[S.meta.cur].name;
+const digits=s=>+(String(s).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\D/g,'').slice(0,15)||0);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const showDate=(s,o={day:'numeric',month:'long'})=>{const[y,m,d]=s.split('-').map(Number);return new Intl.DateTimeFormat('fa-IR',o).format(new Date(y,m-1,d))};
+function words(n){
+  if(!n)return'';
+  const a=['','یک','دو','سه','چهار','پنج','شش','هفت','هشت','نه','ده','یازده','دوازده','سیزده','چهارده','پانزده','شانزده','هفده','هجده','نوزده'],
+    t=['','','بیست','سی','چهل','پنجاه','شصت','هفتاد','هشتاد','نود'],h=['','صد','دویست','سیصد','چهارصد','پانصد','ششصد','هفتصد','هشتصد','نهصد'],
+    u=['',' هزار',' میلیون',' میلیارد',' هزار میلیارد'],out=[];
+  for(let i=0;n;i++,n=Math.floor(n/1000)){
+    const x=n%1000,r=x%100;if(!x)continue;
+    out.unshift([h[x/100|0],r<20?a[r]:t[r/10|0],r<20?'':a[r%10]].filter(Boolean).join(' و ')+u[i]);
+  }
+  return out.join(' و ');
+}
+
+/* ───── تلگرام و ذخیره‌سازی ───── */
+const tg=window.Telegram&&Telegram.WebApp, inTg=!!(tg&&tg.initData), can=v=>inTg&&tg.isVersionAtLeast(v);
+const cloud=can('6.9')?tg.CloudStorage:null;
+const buzz=k=>{if(can('6.1'))try{k==='ok'?tg.HapticFeedback.notificationOccurred('success'):tg.HapticFeedback.impactOccurred('light')}catch{}};
+const call=(m,...a)=>new Promise((ok,no)=>{const t=setTimeout(()=>no(Error('timeout')),9000);cloud[m](...a,(e,r)=>{clearTimeout(t);e?no(Error(e)):ok(r)})});
+const PRE='abundance:', mem={};
+const store=cloud?{
+  async all(){const k=(await call('getKeys')).filter(x=>/^(meta|d\d+)$/.test(x)),o={};for(let i=0;i<k.length;i+=50)Object.assign(o,await call('getItems',k.slice(i,i+50)));return o},
+  set:(k,v)=>call('setItem',k,v),
+  del:async k=>{for(let i=0;i<k.length;i+=50)await call('removeItems',k.slice(i,i+50))}
+}:{
+  async all(){try{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(PRE))o[k.slice(PRE.length)]=localStorage.getItem(k)}return o}catch{return{...mem}}},
+  async set(k,v){mem[k]=v;try{localStorage.setItem(PRE+k,v)}catch{}},
+  async del(ks){for(const k of ks){delete mem[k];try{localStorage.removeItem(PRE+k)}catch{}}}
+};
+let queue=Promise.resolve();
+const save=(k,v)=>queue=queue.then(()=>store.set(k,JSON.stringify(v))).catch(()=>toast('ذخیره نشد. اینترنت را بررسی کن.','دوباره',()=>save(k,v)));
+
+/* ───── وضعیت بازی ───── روز: {d تاریخ، b حال قبل، a حال بعد، c:[[دسته،در وجه،مبلغ،بابت]]} */
+let S={meta:null,days:[]}, tab='play', draft=null, pick=null, fresh=false, ideaAt=0, busy=false, armed=false, count=30;
+const blank=()=>({cat:'home',to:'',amt:0,memo:''});
+const cur=()=>S.days[S.days.length-1], step=()=>CUR[S.meta.cur].step;
+const spent=()=>S.days.reduce((s,d)=>s+d.c.reduce((x,c)=>x+c[2],0),0);
+const total=n=>n*(n+1)/2*step();
+const balance=()=>total(S.days.length)-spent();
+const due=()=>!S.days.length||cur().d<today();
+const saveDay=()=>save('d'+S.days.length,cur());
+async function load(){
+  await queue;
+  const o=await store.all(), days=[];
+  if(o.meta)for(let i=1;o['d'+i];i++)days.push(JSON.parse(o['d'+i]));
+  S={meta:o.meta?JSON.parse(o.meta):null,days};
+}
+
+/* ───── شهر ───── */
+const ART={
+home:'<path d="M8 32h48v28H8z" fill="#fff3ea"/><path d="M40 32h16v28H40z" fill="#e8c5b4"/><path d="M2 34 32 8l30 26z" fill="#c21e43"/><path d="M32 8l30 26H44z" fill="#961535"/><path d="M26 60V46a6 6 0 0112 0v14z" fill="#0b6a70"/><path d="M13 39h8v8h-8zM43 39h8v8h-8z" fill="#ffc94d"/>',
+travel:'<path d="M32 3C15 3 9 15 9 23c0 10 12 18 17 24h12c5-6 17-14 17-24C55 15 49 3 32 3z" fill="#f26b4e"/><path d="M32 3c-8 0-11 12-11 20 0 10 4 18 7 24h8c3-6 7-14 7-24 0-8-3-20-11-20z" fill="#ffc94d"/><path d="M32 3c17 0 23 12 23 20 0 10-12 18-17 24h-2c3-6 7-14 7-24 0-8-3-20-11-20z" fill="#c21e43"/><path d="M27 47l1 5m9-5l-1 5" stroke="#5a3418" stroke-width="1.5"/><path d="M26 52h12l-1.500 9h-9z" fill="#8a5226"/>',
+style:'<path d="M9 28h46v32H9z" fill="#ffe1dc"/><path d="M5 14h54v12H5z" fill="#fff"/><path d="M5 14h9v12a4.500 4.500 0 01-9 0zm18 0h9v12a4.500 4.500 0 01-9 0zm18 0h9v12a4.500 4.500 0 01-9 0z" fill="#c21e43"/><path d="M14 35h20v18H14z" fill="#7fd0cb"/><path d="M21 38h6l-1 5 4 8H18l4-8z" fill="#c21e43"/><path d="M40 35h11v25H40z" fill="#0b6a70"/>',
+learn:'<path d="M12 32h40v28H12z" fill="#fff3ea"/><path d="M42 32h10v28H42z" fill="#e8c5b4"/><path d="M14 32c0-14 10-14 18-26 8 12 18 12 18 26z" fill="#1596a0"/><path d="M32 6c8 12 18 12 18 26H38c2-12-2-18-6-26z" fill="#0b6a70"/><path d="M32 6V1" stroke="#ffc94d" stroke-width="2"/><path d="M26 60V45q0-5 6-8 6 3 6 8v15z" fill="#074a50"/><path d="M16 50v-6q3-5 6 0v6zm26 0v-6q3-5 6 0v6z" fill="#ffc94d"/><path d="M4 28h7v32H4zm49 0h7v32h-7z" fill="#1596a0"/><path d="M3 28l4.500-7 4.500 7zm49 0l4.500-7 4.500 7z" fill="#ffc94d"/>',
+gift:'<path d="M10 32h44v28H10z" fill="#f26b4e"/><path d="M42 32h12v28H42z" fill="#cf4a30"/><path d="M6 23h52v11H6z" fill="#ff8a6c"/><path d="M27 23h10v37H27z" fill="#ffc94d"/><path d="M32 23C14 24 15 7 23 9c6 1 8 8 9 14 1-6 3-13 9-14 8-2 9 15-9 14z" fill="#ffc94d" stroke="#d99a16" stroke-width="1.500"/>',
+give:'<path d="M29 60c1-10 0-16-6-24l3-1 6 9 5-10 3 1c-5 9-6 15-5 25z" fill="#7a4a24"/><path d="M32 3c10 0 15 6 15 11 9 1 13 8 10 15-3 8-14 10-25 10S9 37 7 29c-2-7 2-14 10-15 0-5 5-11 15-11z" fill="#3f9c5a"/><path d="M47 14c9 1 13 8 10 15-3 8-14 10-25 10 14-4 18-13 15-25z" fill="#2b7844"/><g fill="#c21e43"><circle cx="20" cy="23" r="4.500"/><circle cx="33" cy="15" r="4.500"/><circle cx="35" cy="30" r="4.500"/><circle cx="48" cy="25" r="4.500"/></g>',
+fun:'<path d="M32 28L18 60m14-32l14 32" stroke="#074a50" stroke-width="4"/><circle cx="32" cy="28" r="22" fill="#fff3ea66" stroke="#c21e43" stroke-width="3.500"/><path d="M32 6v44M10 28h44M16.500 12.500l31 31m0-31l-31 31" stroke="#c21e43" stroke-width="1.500"/><g fill="#ffc94d" stroke="#a86f00"><circle cx="32" cy="6" r="4.500"/><circle cx="32" cy="50" r="4.500"/><circle cx="10" cy="28" r="4.500"/><circle cx="54" cy="28" r="4.500"/></g><g fill="#1596a0"><circle cx="16.500" cy="12.500" r="4.500"/><circle cx="47.500" cy="12.500" r="4.500"/><circle cx="16.500" cy="43.500" r="4.500"/><circle cx="47.500" cy="43.500" r="4.500"/></g><circle cx="32" cy="28" r="4" fill="#074a50"/>',
+health:'<path d="M32 12c-6-10-18-4-20 14m20-14c6-10 18-4 20 14M32 30V8" stroke="#e8fbfa" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M29 26h6v24h-6z" fill="#e8c5b4"/><path d="M14 28h36c-2 8-10 10-18 10s-16-2-18-10z" fill="#fff3ea"/><ellipse cx="32" cy="28" rx="18" ry="3" fill="#1596a0"/><path d="M3 47h58l-5 13H8z" fill="#fff3ea"/><path d="M44 47h17l-5 13H42z" fill="#e8c5b4"/><ellipse cx="32" cy="47" rx="29" ry="4" fill="#1596a0"/>',
+work:'<path d="M22 24h20l6 36H16z" fill="#fff3ea"/><path d="M35 24h7l6 36H37z" fill="#e8c5b4"/><path d="M20 25q12-18 24 0z" fill="#0b6a70"/><path d="M27 60V49a5 5 0 0110 0v11z" fill="#c21e43"/><g fill="#ffc94d" stroke="#a86f00"><path d="M31 21L27 1h7zM33 21l20-4v7zM33 23l4 20h-7zM31 23l-20 4v-7z"/></g><circle cx="32" cy="22" r="3" fill="#074a50"/>'};
+const icon=c=>`<svg viewBox="0 0 64 64" aria-hidden="true">${ART[c]||''}</svg>`;
+function scene(){
+  const all=S.days.flatMap((d,i)=>d.c.map(c=>({c:c[0],s:Math.min(1,c[2]/((i+1)*(S.meta?step():1)))}))).reverse().slice(0,120);
+  const demo=!all.length, list=demo?['give','home','health','learn','give'].map(c=>({c,s:.6})):all;
+  const box=$('scene'),H=300,h=Math.min(innerHeight*.42,320),W=Math.max(box.clientWidth/h*H,list.length*62+60);
+  const hill=x=>226+Math.sin(x/95)*14, wave=(y,a,p,o)=>{let d=`M0 ${H}`;for(let x=0;x<=W+20;x+=20)d+=`L${x} ${y+Math.sin(x/p+o)*a}`;return d+`L${W+20} ${H}z`};
+  const off=demo?Math.max(0,(W-list.length*62-60)/2):0;
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W*h/H}" height="${h}"><defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#5fc0c0"/><stop offset="1" stop-color="#d3f0e2"/></linearGradient></defs><path fill="url(#sk)" d="M0 0h${W}v${H}H0z"/>
+  <circle cx="74" cy="66" r="42" fill="#ffe08a"/><circle cx="74" cy="66" r="30" fill="#ffc94d"/>
+  ${Array.from({length:Math.ceil(W/230)},(_,i)=>`<path transform="translate(${150+i*230} ${44+i%3*20})" d="M0 22a11 11 0 013-21 17 17 0 0131-3 13 13 0 0118 24z" fill="#fff" opacity=".85"/>`).join('')}
+  <path d="${wave(172,20,120,1)}" fill="#8fcfae"/><path d="${wave(198,14,80,3)}" fill="#5fb287"/><path d="${wave(226,14,95,0)}" fill="#3c8f63"/><path d="${wave(264,6,70,2)}" fill="#e9cf9c"/><path d="${wave(282,6,70,2)}" fill="#2b7450"/>
+  ${list.map((o,i)=>{const z=66+o.s*30,x=off+58+i*62,y=o.c==='travel'?130+i%2*26:hill(x)+14+i%2*14;return{y:y+(o.c==='travel'?-999:0),t:`<g transform="translate(${x-z/2} ${y-z*.94}) scale(${z/64})">${o.c==='travel'?'':'<ellipse cx="36" cy="60" rx="28" ry="4" fill="#0003"/>'}<g${fresh&&!i?' class="pop"':''}>${ART[o.c]||''}</g></g>`}}).sort((a,b)=>a.y-b.y).map(o=>o.t).join('')}</svg>`;
+  if(fresh)box.scrollLeft=0; fresh=false;
+}
+
+/* ───── صفحه‌ها ───── */
+const checkRow=(c,i,undo)=>`<li>${icon(c[0])}<div><b>${esc(c[1])}</b>${c[3]?`<small>${esc(c[3])}</small>`:''}</div><div class="n">${money(c[2])}${undo?`<button data-void="${i}">باطل کن</button>`:''}</div></li>`;
+const moodBox=(title,sub,btn)=>`<section><div class="paper"><h2>${title}</h2><p>${sub}</p><div class="mood" id="mood"></div>
+  <input type="range" id="moodr" min="1" max="22" value="${23-(pick||7)}" aria-label="حال من"><div class="ends"><span>سنگین</span><span>سبک و شاد</span></div><p id="moodtip" hidden></p><button class="go" id="moodgo">${btn}</button></div></section>`;
+const V={
+start:()=>`<section><h1>شهر فراوانی</h1><p>هر روز پولی خیالی به حسابت می‌آید و تو با نوشتن چک، همه‌اش را خرج می‌کنی. هر چک یک بنا به شهرت اضافه می‌کند.</p>
+  <div class="paper"><h3>حسابت به چه پولی باشد؟</h3>${Object.entries(CUR).map(([k,c],i)=>`<button class="go" data-cur="${k}">${c.name}، روز اول ${fa(c.step)}</button>`).join('')}<p style="font-size:14px">نسخهٔ اصلی با دلار است. هر روز به اندازهٔ واریز روز اول، بیشتر می‌شود.</p></div></section>`,
+before:()=>moodBox(`روز ${fa(S.days.length+1)}: حالت الان چطور است؟`,'پیش از باز کردن حساب، نزدیک‌ترین حس را پیدا کن. جواب درست و غلط ندارد.',`واریز ${money((S.days.length+1)*step())} را بگیر`),
+after:()=>moodBox(balance()?'چک‌های امروز تمام شد':'همه‌اش را خرج کردی','حالا که به چیزهای امروز فکر می‌کنی، حالت کجاست؟','روز را ببند'),
+write(){
+  const n=S.days.length,b=balance(),had=b+cur().c.reduce((s,c)=>s+c[2],0),name=inTg&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.first_name;
+  return`<section><div class="top"><div class="bal">مانده برای خرج کردن<b>${money(b)}</b></div><div class="day">روز ${fa(n)}</div></div>
+  <div class="bar"><i style="width:${had?(1-b/had)*100:100}%"></i></div>
+  <form id="cheque" class="paper" autocomplete="off"><div class="head"><h3>چک شمارهٔ ${fa(cur().c.length+1)}</h3><span>${showDate(cur().d,{day:'numeric',month:'long',year:'numeric'})}</span></div>
+  <div class="cats">${CATS.map(([k,t])=>`<button type="button" data-cat="${k}" aria-pressed="${draft.cat===k}">${icon(k)}${t}</button>`).join('')}</div>
+  <label>در وجهِ<input id="to" maxlength="40" value="${esc(draft.to)}" placeholder="چه کسی یا کجا؟"></label>
+  <label>مبلغ به ${CUR[S.meta.cur].name}<input id="amt" inputmode="numeric" value="${draft.amt?fa(draft.amt):''}" placeholder="۰"></label><div id="words"></div>
+  <div class="row"><button type="button" class="chip" data-part="4">یک‌چهارم</button><button type="button" class="chip" data-part="2">نصف</button><button type="button" class="chip" data-part="1">همه‌اش</button></div>
+  <label>بابتِ<input id="memo" maxlength="80" value="${esc(draft.memo)}" placeholder="چه شکلی است و چه حسی می‌دهد؟"></label>
+  <button type="button" class="chip" id="idea">یک ایده بده</button><p class="err" id="err" role="alert" hidden></p>
+  <button class="go">${name?esc(name)+'، امضا کن':'امضا کن'}</button></form>
+  ${cur().c.length?`<div class="paper"><h3>چک‌های امروز</h3><ul class="checks">${cur().c.map((c,i)=>checkRow(c,i,1)).join('')}</ul></div>`:''}</section>`},
+done(){const d=cur(),n=S.days.length,up=d.b-d.a,b=balance();
+  return`<section><div class="top"><h1>روز ${fa(n)} بسته شد</h1></div>
+  <p>${up>0?`حالت امروز ${fa(up)} پله سبک‌تر شد: از «${MOODS[d.b-1]}» به «${MOODS[d.a-1]}».`:up?'امروز سنگین‌تر شد. اشکالی ندارد؛ فردا چیزهای کوچک‌تر و نزدیک‌تر را امتحان کن.':`حالت روی «${MOODS[d.a-1]}» ماند.`}</p>
+  <div class="paper"><div class="big"><div>واریز فردا<b>${money((n+1)*step())}</b></div><div>خرج‌شده تا امروز<b>${money(spent())}</b></div></div>${b?`<p>${money(b)} هم از امروز مانده و فردا همراه واریز جدید است.</p>`:''}</div>
+  <div class="paper"><h3>چک‌های امروز</h3><ul class="checks">${d.c.map(c=>checkRow(c)).join('')}</ul></div></section>`},
+book(){const l=S.days.map((d,i)=>({d,i})).filter(x=>x.d.c.length).reverse();
+  return`<section><h1>دفترچهٔ چک</h1>${l.length?l.slice(0,count).map(({d,i})=>`<div class="paper"><div class="top"><h3>روز ${fa(i+1)}</h3><span>${showDate(d.d)}</span></div><ul class="checks">${d.c.map(c=>checkRow(c)).join('')}</ul></div>`).join('')+(l.length>count?'<button class="ghost" id="more">روزهای قبل‌تر</button>':''):'<p>هنوز چکی ننوشته‌ای. اولین چک را در بخش «بازی» بنویس.</p>'}</section>`},
+path(){const n=S.days.length,t=spent(),by={};S.days.forEach(d=>d.c.forEach(c=>by[c[0]]=(by[c[0]]||0)+c[2]));
+  const m=S.days.filter(d=>d.a),up=m.length?m.reduce((s,d)=>s+d.b-d.a,0)/m.length:0,top=Math.max(1,...Object.values(by)),f=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:1});
+  return`<section><h1>مسیر تو</h1><div class="paper"><div class="big"><div>روزهای بازی<b>${fa(n)}</b></div><div>چک‌ها<b>${fa(S.days.reduce((s,d)=>s+d.c.length,0))}</b></div><div>همهٔ خرج‌ها<b>${money(t)}</b></div><div>تغییر حال در هر روز<b>${m.length?(up>0?f.format(up)+' پله سبک‌تر':up<0?f.format(-up)+' پله سنگین‌تر':'بی‌تغییر'):'هنوز معلوم نیست'}</b></div></div></div>
+  ${t?`<div class="paper"><h3>پولت به کجا رفت</h3>${CATS.filter(c=>by[c[0]]).sort((a,b)=>by[b[0]]-by[a[0]]).map(([k,x])=>`<div class="catbar"><span>${x}</span><div><i style="width:${by[k]/top*100}%"></i></div><span>${fa(Math.round(by[k]/t*100))}٪</span></div>`).join('')}</div>`:''}
+  <h2>ایستگاه‌ها</h2><ul class="steps">${MILES.map(([d,a,b])=>`<li class="${n>=d?'ok':'no'}"><span>روز ${fa(d)}</span><div><b>${a}</b><p>${n>=d?b:`جمع واریزها تا آن روز: ${money(total(d))}`}</p></div></li>`).join('')}</ul></section>`},
+help:()=>`<section class="guide"><h1>این بازی چطور کار می‌کند</h1>
+  <p>این بازی بر پایهٔ «بازی فراوانی» است؛ فرایند پنجم از کتاب «بخواهید تا به شما داده شود» نوشتهٔ استر و جری هیکس.</p>
+  <div class="paper"><h3>قواعد اصلی</h3><ol><li>روز اول ${money(step())} واریز می‌شود، روز دوم دو برابر آن، روز سوم سه برابر، و همین‌طور تا آخر.</li><li>پول هر روز را با یک یا چند چک خرج کن.</li><li>در قسمت «بابت» جزئیات بنویس. هرچه روشن‌تر ببینی‌اش، بازی زنده‌تر است.</li><li>عجله نکن و از انتخاب کردن لذت ببر. هدف، باز شدن خیال است، نه حساب‌وکتاب.</li></ol></div>
+  <div class="paper"><h3>چرا مبلغ بالا می‌رود</h3><p>روزهای اول، نیازهای نزدیک را می‌خری. بعد آن‌ها تمام می‌شوند و باید بزرگ‌تر و دقیق‌تر خیال کنی. با یک سال بازی، جمع واریزها به ${money(total(365))} می‌رسد.</p></div>
+  <div class="paper"><h3>مقیاس حال</h3><p>کتاب ۲۲ پلهٔ احساس دارد، از شادی تا درماندگی، و این بازی را برای پلهٔ ۱ تا ${fa(BEST_UNTIL)} مناسب می‌داند. برای همین حالت را قبل و بعد می‌پرسیم.</p></div>
+  <div class="paper"><h3>آنچه به نسخهٔ اصلی اضافه شده</h3><p>شهر، دسته‌ها، ایده‌ها، ثبت حال و ایستگاه‌ها. اگر روزی نیایی چیزی از دست نمی‌دهی و از روز بعدیِ خودت ادامه می‌دهی. پول خرج‌نشده هم می‌ماند. هر روز تا ${fa(MAX_CHECKS)} چک جا دارد.</p></div>
+  <p>همهٔ پول‌ها خیالی‌اند. این بازی تمرین تخیل است و قول درآمد یا توصیهٔ مالی نمی‌دهد. ساختهٔ مستقل است و به ناشر یا نویسندگان کتاب وابسته نیست.</p>
+  <button class="ghost" id="reset">${armed?'همهٔ شهر و چک‌ها پاک شود؟ دوباره بزن':'شروع از صفر'}</button></section>`};
+const phase=()=>!S.meta?'start':due()?'before':cur().a?'done':(!balance()||cur().c.length>=MAX_CHECKS)?'after':'write';
+function render(keep){
+  const p=tab==='play'||!S.meta?phase():tab;
+  if(p==='write'&&!draft)draft=blank();
+  view.innerHTML=V[p]();
+  $('scene').hidden=tab!=='play'&&!!S.meta;
+  if(!$('scene').hidden)scene();
+  $('nav').hidden=!S.meta;
+  $('nav').innerHTML=[['play','بازی'],['book','دفترچه'],['path','مسیر'],['help','راهنما']].map(([k,t])=>`<button data-tab="${k}"${tab===k?' aria-current="page"':''}>${t}</button>`).join('');
+  if(can('6.1'))tab==='play'?tg.BackButton.hide():tg.BackButton.show();
+  if($('moodr'))moodText(); if($('amt'))amtText();
+  if(!keep)scrollTo(0,0);
+}
+function moodText(){
+  const m=23-$('moodr').value,t=$('moodtip');pick=m;$('mood').textContent=MOODS[m-1];$('moodr').setAttribute('aria-valuetext',MOODS[m-1]);
+  t.hidden=m<=BEST_UNTIL;
+  t.textContent=m===22?'امروز لازم نیست بازی کنی. چند نفس آرام بکش و اگر این حال ادامه دارد، با کسی که به او اعتماد داری یا یک متخصص حرف بزن.':'این بازی برای وقتی است که حالت کمی سبک‌تر باشد. می‌توانی بعداً برگردی، یا با یک چک کوچک و دلچسب شروع کنی.';
+}
+const amtText=()=>$('words').textContent=draft.amt?words(draft.amt)+' '+CUR[S.meta.cur].name:'';
+let tt;
+function toast(msg,act,fn){const t=$('toast');clearTimeout(tt);t.textContent='';const s=document.createElement('span');s.textContent=msg;t.append(s);
+  if(act){const b=document.createElement('button');b.textContent=act;b.onclick=()=>{t.hidden=true;fn()};t.append(b)}t.hidden=false;tt=setTimeout(()=>t.hidden=true,act?8000:3500)}
+
+/* ───── رویدادها ───── */
+document.addEventListener('input',e=>{
+  const i=e.target.id;
+  if(i==='moodr')moodText();
+  if(!draft)return;
+  $('err')&&($('err').hidden=true);
+  if(i==='to')draft.to=e.target.value; if(i==='memo')draft.memo=e.target.value;
+  if(i==='amt'){draft.amt=digits(e.target.value);e.target.value=draft.amt?fa(draft.amt):'';amtText()}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault(); if(busy||e.target.id!=='cheque')return;
+  const to=draft.to.trim(),bal=balance(),err=!to?'بنویس چک در وجه چه کسی است.':!draft.amt?'مبلغ چک را بنویس.':draft.amt>bal?`مبلغ از مانده بیشتر است. تا ${money(bal)} می‌توانی بنویسی.`:'';
+  if(err){$('err').textContent=err;$('err').hidden=false;$(to?'amt':'to').focus();return}
+  busy=true;document.activeElement.blur();
+  cur().c.push([draft.cat,to,draft.amt,draft.memo.trim()]);saveDay();buzz('ok');view.classList.add('stamp');
+  setTimeout(()=>{view.classList.remove('stamp');busy=false;draft=null;pick=null;fresh=true;tab='play';render()},matchMedia('(prefers-reduced-motion:reduce)').matches?200:850);
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b||busy)return; const d=b.dataset;
+  if(b.id!=='reset')armed=false;
+  if(d.tab){tab=d.tab;count=30;buzz();render()}
+  else if(d.cur){S.meta={v:1,cur:d.cur};save('meta',S.meta);render()}
+  else if(d.cat){draft.cat=d.cat;view.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x===b));buzz()}
+  else if(d.part){draft.amt=Math.ceil(balance()/d.part);$('amt').value=fa(draft.amt);amtText()}
+  else if(d.void){const i=+d.void,day=cur(),[c]=day.c.splice(i,1);saveDay();render(1);toast('چک باطل شد.','برگردان',()=>{if(cur()!==day||day.a||day.c.length>=MAX_CHECKS||c[2]>balance())return toast('دیگر جا یا مانده برای این چک نیست.');day.c.splice(i,0,c);saveDay();render(1)})}
+  else if(b.id==='idea'){const n=S.days.length,l=IDEAS.filter(x=>n>=x[0]).pop()[1],x=l[(n*3+ideaAt++)%l.length];Object.assign(draft,{cat:x[0],to:x[1],memo:x[2]});render(1)}
+  else if(b.id==='moodgo'){const m=23-$('moodr').value;
+    if(due()){S.days.push({d:today(),b:m,c:[]});draft=null;pick=null;const x=MILES.find(q=>q[0]===S.days.length);if(x)toast('ایستگاه تازه: '+x[1])}
+    else cur().a=m;
+    pick=null;saveDay();buzz('ok');render()}
+  else if(b.id==='more'){count+=30;render(1)}
+  else if(b.id==='retry')boot();
+  else if(b.id==='reset'){
+    if(!armed){armed=true;b.textContent='همهٔ شهر و چک‌ها پاک شود؟ دوباره بزن';return}
+    busy=true;const keys=S.days.map((_,i)=>'d'+(i+1)).concat('meta');
+    queue=queue.then(()=>store.del(keys)).then(()=>{S={meta:null,days:[]};draft=pick=null;tab='play'}).catch(()=>toast('پاک نشد. دوباره امتحان کن.')).then(()=>{busy=armed=false;render()})}
+});
+addEventListener('resize',()=>{if(!$('scene').hidden&&!/INPUT/.test(document.activeElement.tagName))scene()});
+let seen=today();
+document.addEventListener('visibilitychange',()=>{ // با رسیدن روز نو، یا بازگشت از دستگاه دیگر
+  if(document.hidden||busy||!S.meta)return;
+  const dirty=draft&&(draft.to||draft.amt||draft.memo);
+  if(today()!==seen){seen=today();draft=pick=null;render()}
+  else if(cloud&&!dirty&&tab==='play'&&phase()!=='after'&&phase()!=='before')load().then(()=>render(1)).catch(()=>{});
+});
+async function boot(){
+  try{await load();render()}
+  catch{view.innerHTML='<section><h2>دفترچه باز نشد</h2><p>شهرت سر جایش است؛ فقط به حافظهٔ تلگرام وصل نشدیم.</p><button class="go" id="retry">دوباره امتحان کن</button></section>'}
+}
+if(inTg){tg.ready();tg.expand();
+  if(can('6.1')){tg.setHeaderColor(can('6.9')?'#0b6a70':'bg_color');tg.setBackgroundColor('#0b6a70');tg.BackButton.onClick(()=>{tab='play';render()})}
+  if(can('7.7'))tg.disableVerticalSwipes();
+  if(can('7.10'))tg.setBottomBarColor('#074a50')}
+boot();
+}
+</script>
+</body>
+</html>
